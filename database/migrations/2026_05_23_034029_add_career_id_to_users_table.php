@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+
+            $table->foreignId('career_id')
+                  ->after('email')
+                  ->constrained('careers');
+
+            $table->boolean('terms_accepted')
+                  ->default(false)
+                  ->after('career_id');
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+
+            $table->dropForeign(['career_id']);
+
+            $table->dropColumn([
+                'career_id',
+                'terms_accepted'
+            ]);
+
+        });
+    }
+};
